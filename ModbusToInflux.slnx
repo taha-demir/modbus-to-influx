@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/ModbusToInflux.Collector/ModbusToInflux.Collector.csproj" />
     <Project Path="src/ModbusToInflux.Modbus/ModbusToInflux.Modbus.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/ModbusToInflux.Collector.Tests/ModbusToInflux.Collector.Tests.csproj" />
     <Project Path="tests/ModbusToInflux.Modbus.Tests/ModbusToInflux.Modbus.Tests.csproj" />
   </Folder>
 </Solution>
