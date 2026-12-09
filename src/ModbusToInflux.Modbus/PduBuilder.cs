@@ -2,7 +2,7 @@
 
 namespace ModbusToInflux.Modbus;
 
-/// <summary>Builds request PDUs (function code plus data). All multi-byte fields are big-endian.</summary>
+/// <summary>İstek PDU'larını üretir (fonksiyon kodu + veri). Çok baytlı alanlar big-endian.</summary>
 internal static class PduBuilder
 {
     public static byte[] Read(ModbusFunctionCode fc, ushort start, ushort quantity)

@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 
 namespace ModbusToInflux.Modbus;
 
-/// <summary>Parses response PDUs and turns Modbus exception responses into <see cref="ModbusException"/>.</summary>
+/// <summary>Cevap PDU'larını çözer; hata cevaplarını <see cref="ModbusException"/> olarak fırlatır.</summary>
 internal static class PduParser
 {
     public static bool[] ParseBits(ReadOnlySpan<byte> pdu, ModbusFunctionCode expected, ushort quantity)
@@ -32,8 +32,8 @@ internal static class PduParser
     }
 
     /// <summary>
-    /// Validates the echo of a write response (function codes 5, 6, 15, 16). For function code 5 the caller
-    /// passes 0xFF00 (on) or 0x0000 (off) as <paramref name="valueOrQuantity"/>.
+    /// Yazma cevabındaki yankıyı doğrular (FC 5, 6, 15, 16). FC 5 için
+    /// <paramref name="valueOrQuantity"/> 0xFF00 (açık) veya 0x0000 (kapalı) olur.
     /// </summary>
     public static void ParseWriteResponse(ReadOnlySpan<byte> pdu, ModbusFunctionCode expected, ushort address, ushort valueOrQuantity)
     {

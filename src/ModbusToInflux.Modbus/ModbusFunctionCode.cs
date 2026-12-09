@@ -1,6 +1,6 @@
 ﻿namespace ModbusToInflux.Modbus;
 
-/// <summary>Modbus function codes supported by this library.</summary>
+/// <summary>Kütüphanenin desteklediği Modbus fonksiyon kodları.</summary>
 public enum ModbusFunctionCode : byte
 {
     ReadCoils = 1,

@@ -1,6 +1,6 @@
 namespace ModbusToInflux.Modbus;
 
-/// <summary>Exception codes a Modbus device can return in an exception response.</summary>
+/// <summary>Cihazın hata cevabında dönebileceği hata kodları.</summary>
 public enum ModbusExceptionCode : byte
 {
     IllegalFunction = 1,

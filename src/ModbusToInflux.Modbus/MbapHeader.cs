@@ -1,18 +1,18 @@
-﻿using System.Buffers.Binary;
+using System.Buffers.Binary;
 
 namespace ModbusToInflux.Modbus;
 
-/// <summary>The 7-byte Modbus TCP application protocol (MBAP) header.</summary>
-/// <param name="TransactionId">Echoed by the server to match responses to requests.</param>
-/// <param name="ProtocolId">Always 0 for Modbus.</param>
-/// <param name="Length">Number of following bytes: unit id plus PDU.</param>
-/// <param name="UnitId">Target device (slave) identifier.</param>
+/// <summary>Modbus TCP için 7 baytlık MBAP header.</summary>
+/// <param name="TransactionId">İstek sıra numarası; cevapta aynen geri gelir.</param>
+/// <param name="ProtocolId">Modbus için her zaman 0.</param>
+/// <param name="Length">Arkadan gelen bayt sayısı (unit id + PDU).</param>
+/// <param name="UnitId">Hedef cihaz numarası.</param>
 public readonly record struct MbapHeader(ushort TransactionId, ushort ProtocolId, ushort Length, byte UnitId)
 {
-    /// <summary>Size of the encoded header in bytes.</summary>
+    /// <summary>Header boyutu (bayt).</summary>
     public const int Size = 7;
 
-    /// <summary>Writes the header big-endian into <paramref name="dest"/>.</summary>
+    /// <summary>Header'ı big-endian olarak <paramref name="dest"/> içine yazar.</summary>
     public void WriteTo(Span<byte> dest)
     {
         if (dest.Length < Size)
@@ -26,8 +26,8 @@ public readonly record struct MbapHeader(ushort TransactionId, ushort ProtocolId
         dest[6] = UnitId;
     }
 
-    /// <summary>Parses a header, rejecting a non-zero protocol id or a length below 2.</summary>
-    /// <exception cref="ModbusProtocolException">The header is malformed.</exception>
+    /// <summary>Header'ı çözer; protocol id 0 değilse veya length 2'den küçükse reddeder.</summary>
+    /// <exception cref="ModbusProtocolException">Header bozuk.</exception>
     public static MbapHeader Parse(ReadOnlySpan<byte> src)
     {
         if (src.Length < Size)
